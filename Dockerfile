@@ -1,6 +1,6 @@
-FROM composer:2.11.0 AS composer-base
+FROM composer:2.11.2 AS composer-base
 
-FROM php:8.5-fpm-trixie
+FROM php:8.6-fpm-trixie
 
 # Install Composer
 COPY --from=composer-base /usr/bin/composer /usr/bin/composer
@@ -14,6 +14,7 @@ ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/relea
 
 RUN set -eux; \
 	install-php-extensions \
+    mbstring \
     zip \
     ;
 
